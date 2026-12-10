@@ -15,17 +15,17 @@ export default function Footer() {
             <p className="text-xs uppercase tracking-widest2 text-fog">Shop</p>
             <ul className="mt-4 space-y-2 text-sm text-bone/80">
               <li>
-                <a href="/shop" className="hover:text-bone">
+                <a href="/shop" className="hover:text-acid">
                   Hoodies
                 </a>
               </li>
               <li>
-                <a href="/shop" className="hover:text-bone">
+                <a href="/shop" className="hover:text-acid">
                   Tees
                 </a>
               </li>
               <li>
-                <a href="/shop" className="hover:text-bone">
+                <a href="/shop" className="hover:text-acid">
                   All drops
                 </a>
               </li>
@@ -47,7 +47,7 @@ export default function Footer() {
               />
               <button
                 type="submit"
-                className="whitespace-nowrap bg-bone px-4 text-xs font-medium text-ink transition hover:bg-fog"
+                className="whitespace-nowrap bg-bone px-4 text-xs font-medium text-ink transition hover:bg-acid"
               >
                 Join
               </button>
@@ -58,13 +58,13 @@ export default function Footer() {
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-line/80 pt-6 text-xs text-fog sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} 9LOVE. All rights reserved.</p>
           <div className="flex gap-5">
-            <a href="#" className="hover:text-bone">
+            <a href="#" className="hover:text-acid">
               Instagram
             </a>
-            <a href="#" className="hover:text-bone">
+            <a href="#" className="hover:text-acid">
               TikTok
             </a>
-            <a href="#" className="hover:text-bone">
+            <a href="#" className="hover:text-acid">
               Contact
             </a>
           </div>

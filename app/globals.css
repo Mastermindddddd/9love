@@ -16,8 +16,8 @@ body {
 }
 
 ::selection {
-  background: #7a2323;
-  color: #ededea;
+  background: #b7f439;
+  color: #0a0a0a;
 }
 
 /* thin scrollbar, dark */
@@ -33,7 +33,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #918f8c;
+  outline: 2px solid #b7f439;
   outline-offset: 3px;
 }
 
@@ -60,6 +60,25 @@ body {
   animation: marquee 28s linear infinite;
 }
 
+[data-reveal] {
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal-ready[data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.product-grid [data-reveal]:nth-child(2) { transition-delay: 70ms; }
+.product-grid [data-reveal]:nth-child(3) { transition-delay: 140ms; }
+.product-grid [data-reveal]:nth-child(4) { transition-delay: 210ms; }
+.product-grid [data-reveal]:nth-child(5) { transition-delay: 280ms; }
+
+.is-visible[data-reveal] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* claw underline used sparingly on the wordmark */
 .claw {
   position: relative;
@@ -72,4 +91,11 @@ body {
   bottom: -0.35em;
   height: 2px;
   background: linear-gradient(90deg, transparent, #918f8c 20%, #918f8c 80%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready[data-reveal]:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
 }

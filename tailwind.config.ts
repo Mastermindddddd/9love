@@ -14,6 +14,7 @@ const config: Config = {
         bone: "#ededea",
         fog: "#918f8c",
         blood: "#7a2323",
+        acid: "#b7f439",
       },
       fontFamily: {
         display: ["var(--font-unbounded)", "sans-serif"],

@@ -19,20 +19,23 @@ export default function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-8 text-sm text-fog sm:flex">
-          <Link href="/shop" className="transition hover:text-bone">
+          <Link href="/shop" className="transition hover:text-acid">
             Shop
           </Link>
-          <Link href="/#story" className="transition hover:text-bone">
+          <Link href="/#story" className="transition hover:text-acid">
             Story
           </Link>
-          <Link href="/#lookbook" className="transition hover:text-bone">
+          <Link href="/#lookbook" className="transition hover:text-acid">
             Lookbook
+          </Link>
+          <Link href="/designs" className="transition hover:text-acid">
+            Designs
           </Link>
         </nav>
 
         <Link
           href="/shop"
-          className="border border-fog/40 px-4 py-2 text-xs uppercase tracking-widest2 text-bone transition hover:border-bone"
+          className="border border-acid/50 px-4 py-2 text-xs uppercase tracking-widest2 text-bone transition hover:border-acid hover:bg-acid hover:text-ink"
         >
           Shop now
         </Link>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ProductCard from "@/components/ProductCard";
+import ScrollReveal from "@/components/ScrollReveal";
 import { products, categories } from "@/lib/products";
 
 export default function ShopPage() {
@@ -12,6 +13,7 @@ export default function ShopPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
+      <ScrollReveal />
       <div className="border-b border-line/80 pb-8">
         <p className="font-serif text-xl italic text-fog">the full range</p>
         <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
@@ -26,8 +28,8 @@ export default function ShopPage() {
             onClick={() => setActive(c)}
             className={`border px-4 py-2 text-xs uppercase tracking-widest2 transition ${
               active === c
-                ? "border-bone bg-bone text-ink"
-                : "border-fog/40 text-fog hover:border-bone hover:text-bone"
+                ? "border-acid bg-acid text-ink"
+                : "border-fog/40 text-fog hover:border-acid hover:text-acid"
             }`}
           >
             {c}
@@ -41,7 +43,7 @@ export default function ShopPage() {
           the next drop.
         </p>
       ) : (
-        <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-14 sm:grid-cols-3">
+        <div className="product-grid mt-12 grid grid-cols-1 gap-x-6 gap-y-14 min-[360px]:grid-cols-2 sm:grid-cols-3">
           {visible.map((p) => (
             <ProductCard key={p.slug} product={p} />
           ))}

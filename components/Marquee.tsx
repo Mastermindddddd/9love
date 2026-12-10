@@ -15,7 +15,7 @@ export default function Marquee() {
         {[...line, ...line].map((word, i) => (
           <span
             key={i}
-            className="font-display text-sm tracking-widest2 text-fog"
+            className={`font-display text-sm tracking-widest2 ${word === "NEW DROP" ? "text-acid" : "text-fog"}`}
           >
             {word}
           </span>

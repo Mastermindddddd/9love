@@ -2,13 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import Marquee from "@/components/Marquee";
 import ProductCard from "@/components/ProductCard";
+import ScrollReveal from "@/components/ScrollReveal";
 import { products } from "@/lib/products";
 
 export default function Home() {
-  const featured = products.slice(0, 4);
+  const featured = products;
 
   return (
     <main className="w-full overflow-x-hidden bg-ink text-bone">
+      <ScrollReveal />
       {/* =========================================================
           HERO
       ========================================================= */}
@@ -36,7 +38,7 @@ export default function Home() {
 
         {/* Top label row */}
         <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-[clamp(1.25rem,4vw,4rem)] pt-[clamp(1.25rem,4vw,2.5rem)]">
-          <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-fog sm:text-xs">
+          <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-acid sm:text-xs">
             09 / 09
           </span>
 
@@ -69,7 +71,7 @@ export default function Home() {
               <div className="mt-8 grid w-full grid-cols-1 gap-3 min-[480px]:flex min-[480px]:w-auto min-[480px]:gap-4 sm:mt-10">
                 <Link
                   href="/shop"
-                  className="group inline-flex min-h-[3.25rem] items-center justify-center bg-bone px-8 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink transition-colors duration-300 hover:bg-fog"
+                  className="group inline-flex min-h-[3.25rem] items-center justify-center bg-bone px-8 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink transition-colors duration-300 hover:bg-acid"
                 >
                   <span>Shop the drop</span>
                   <span className="ml-3 transition-transform duration-300 group-hover:translate-x-1">
@@ -79,7 +81,7 @@ export default function Home() {
 
                 <Link
                   href="/#story"
-                  className="inline-flex min-h-[3.25rem] items-center justify-center border border-fog/40 px-8 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-bone transition-colors duration-300 hover:border-bone hover:bg-bone/[0.04]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center border border-fog/40 px-8 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-bone transition-colors duration-300 hover:border-acid hover:text-acid hover:bg-acid/[0.04]"
                 >
                   Our story
                 </Link>
@@ -175,7 +177,7 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 sm:mt-12 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-4 lg:gap-x-7">
+        <div className="product-grid mt-8 grid grid-cols-1 gap-x-3 gap-y-10 min-[360px]:grid-cols-2 sm:mt-12 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-4 lg:gap-x-7">
           {featured.map((p) => (
             <ProductCard key={p.slug} product={p} />
           ))}
@@ -188,7 +190,7 @@ export default function Home() {
       <section id="lookbook" className="border-y border-line/80 bg-char">
         <div className="mx-auto grid w-full max-w-[1400px] lg:grid-cols-2">
           {/* Image */}
-          <div className="relative aspect-[4/5] w-full overflow-hidden sm:aspect-[5/4] lg:aspect-auto lg:min-h-[700px]">
+          <div data-reveal className="relative aspect-[4/5] w-full overflow-hidden sm:aspect-[5/4] lg:aspect-auto lg:min-h-[700px]">
             <Image
               src="/lookbook/lookbook-1.jpg"
               alt="Two friends wearing 9LOVE heartmark hoodies"
@@ -205,7 +207,7 @@ export default function Home() {
           </div>
 
           {/* Text */}
-          <div className="flex items-center px-[clamp(1.25rem,6vw,6rem)] py-[clamp(3.5rem,8vw,7rem)]">
+          <div data-reveal className="flex items-center px-[clamp(1.25rem,6vw,6rem)] py-[clamp(3.5rem,8vw,7rem)]">
             <div className="max-w-xl">
               <p className="font-serif text-[clamp(1.25rem,5vw,2.2rem)] italic leading-tight text-fog">
                 worn by the ones who started it.
@@ -249,7 +251,7 @@ export default function Home() {
             </span>
           </div>
 
-          <div className="px-[clamp(1.25rem,6vw,6rem)] py-[clamp(4rem,10vw,9rem)]">
+          <div data-reveal className="px-[clamp(1.25rem,6vw,6rem)] py-[clamp(4rem,10vw,9rem)]">
             <p className="max-w-4xl font-display text-[clamp(1.9rem,8.5vw,4.5rem)] font-bold leading-[1] tracking-tight">
               Love doesn't always have to look soft.
               <span className="text-fog"> Sometimes it looks like armor.</span>
@@ -300,7 +302,7 @@ export default function Home() {
           FINAL CTA
       ========================================================= */}
       <section className="border-t border-line/80 bg-char">
-        <div className="mx-auto flex w-full max-w-[1400px] flex-col items-start justify-between gap-8 px-[clamp(1.25rem,4vw,4rem)] py-[clamp(4rem,8vw,7rem)] sm:flex-row sm:items-end">
+        <div data-reveal className="mx-auto flex w-full max-w-[1400px] flex-col items-start justify-between gap-8 px-[clamp(1.25rem,4vw,4rem)] py-[clamp(4rem,8vw,7rem)] sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-fog">
               09LOVE
@@ -315,7 +317,7 @@ export default function Home() {
 
           <Link
             href="/shop"
-            className="group inline-flex min-h-[3.25rem] w-full items-center justify-center bg-bone px-8 py-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink transition-colors duration-300 hover:bg-fog sm:w-auto sm:px-10"
+            className="group inline-flex min-h-[3.25rem] w-full items-center justify-center bg-bone px-8 py-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink transition-colors duration-300 hover:bg-acid sm:w-auto sm:px-10"
           >
             Enter the shop
             <span className="ml-4 transition-transform duration-300 group-hover:translate-x-1">

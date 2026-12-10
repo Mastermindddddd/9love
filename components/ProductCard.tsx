@@ -3,7 +3,7 @@ import type { Product } from "@/lib/products";
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="group">
+    <article data-reveal className="group">
       <div className="relative aspect-[4/5] overflow-hidden bg-char">
         <Image
           src={product.image}
@@ -13,7 +13,7 @@ export default function ProductCard({ product }: { product: Product }) {
           className="object-cover transition duration-700 group-hover:scale-[1.04]"
         />
         {product.tag && (
-          <span className="absolute left-3 top-3 border border-bone/30 bg-ink/70 px-2 py-1 text-[10px] uppercase tracking-widest2 text-bone">
+          <span className={`absolute left-3 top-3 border px-2 py-1 text-[10px] uppercase tracking-widest2 ${product.tag === "New" ? "border-acid bg-acid text-ink" : "border-bone/30 bg-ink/70 text-bone"}`}>
             {product.tag}
           </span>
         )}
